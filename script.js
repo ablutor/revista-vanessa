@@ -5,7 +5,24 @@ Xatspace.aoCarregar(function () {
   Xatspace.caber(document.querySelector(".mob .mast"), 362);
   alinharNome();
   if (document.fonts) document.fonts.ready.then(alinharNome);
+
+  // O selo do canto é fixo na janela, fora do palco: acompanha a linha dos textos
+  // conforme o palco muda de escala
+  setTimeout(alinharSelo, 50);
+  window.addEventListener("resize", function () { requestAnimationFrame(alinharSelo); });
 });
+
+// No computador, a borda do selo fica na mesma linha da coluna de textos (76 px no desenho)
+function alinharSelo() {
+  var selo = document.querySelector(".xs-marca");
+  var coluna = document.querySelector(".desk .lines");
+  if (!selo) return;
+  if (!coluna || document.documentElement.classList.contains("xs-mobile")) {
+    selo.style.left = "";
+    return;
+  }
+  selo.style.left = coluna.getBoundingClientRect().left + "px";
+}
 
 // A primeira letra do nome tem uma folga própria à esquerda (o serifado do V, por exemplo).
 // Desloca o nome para a tinta da letra começar na mesma linha dos textos de baixo.
