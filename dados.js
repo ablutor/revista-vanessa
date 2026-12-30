@@ -1,13 +1,13 @@
 // Dados da Vanessa (modelo 01 · Revista). As fotos ficam nesta mesma pasta.
-// Provisório: menos o nome, os textos, a foto e a música ainda são os do perfil de exemplo.
+// Provisório: local, gostos e música ainda são os do perfil de exemplo.
 Xatspace.cliente({
   id: "vanessa",
   genero: "f",
 
   nome: "Vanessa",
   sobrenome: "",
-  destaque: "Feita de mar e de sol.",
-  frase: "Sou feita de mar, café e dias de sol.",
+  destaque: "Dona de mim.",
+  frase: "Não peço licença para ser quem eu sou. Intensa, inteira e minha.",
 
   local: "Recife",
   gostos: ["Praia", "Leitura", "Música"],
@@ -15,7 +15,7 @@ Xatspace.cliente({
   // ID numérico no xat, quando houver: xat: 123. Sem ele, o status não aparece.
 
   fotos: {
-    perfil: "perfil.jpg"
+    perfil: "perfil.webp"
   },
 
   musica: {
