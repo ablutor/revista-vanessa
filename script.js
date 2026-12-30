@@ -3,7 +3,23 @@ Xatspace.aoCarregar(function () {
   // Nomes longos diminuem para não passar da foto
   Xatspace.caber(document.querySelector(".desk .mast"), 1000);
   Xatspace.caber(document.querySelector(".mob .mast"), 362);
+  alinharNome();
+  if (document.fonts) document.fonts.ready.then(alinharNome);
 });
+
+// A primeira letra do nome tem uma folga própria à esquerda (o serifado do V, por exemplo).
+// Desloca o nome para a tinta da letra começar na mesma linha dos textos de baixo.
+function alinharNome() {
+  [[".desk .mast", 76], [".mob .mast", 20]].forEach(function (par) {
+    var el = document.querySelector(par[0]);
+    if (!el || !el.textContent) return;
+    var estilo = getComputedStyle(el);
+    var ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = estilo.fontStyle + " " + estilo.fontWeight + " " + estilo.fontSize + " " + estilo.fontFamily;
+    var folga = -ctx.measureText(el.textContent.trim().charAt(0)).actualBoundingBoxLeft;
+    el.style.left = (par[1] - folga) + "px";
+  });
+}
 
 Xatspace.aoCarregar(function (d) {
   statusNoXat(d);
