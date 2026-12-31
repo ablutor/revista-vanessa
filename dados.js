@@ -26,5 +26,5 @@ Xatspace.cliente({
     artista: "Billie Eilish"
   },
 
-  cor: ""
+  cor: "lilas-acinzentado"
 });

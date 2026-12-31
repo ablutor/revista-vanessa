@@ -1,6 +1,6 @@
 /* Modelo 01 · Revista
-   Cores: original (preto e dourado), masculino (azul-marinho), feminino (rosé),
-   feminino-2 (lilás) e as 6 pastel. */
+   Cores: lilas-acinzentado (a da Vanessa, padrão), original (preto e dourado),
+   masculino (azul-marinho), feminino (rosé), feminino-2 (lilás) e as 6 pastel. */
 
 :root,
 [data-cor="original"]   { --bg: #0e0e10; --ink: #f2efe9; --ac: #d9b48a; }
@@ -8,6 +8,8 @@
 [data-cor="feminino"]   { --bg: #1a0f12; --ink: #f6e9ea; --ac: #e8a0b0; }
 [data-cor="feminino-2"] { --bg: #15111d; --ink: #efe9f7; --ac: #b9a2e8; }
 [data-cor^="pastel-"]   { --bg: var(--p-bg); --ink: var(--p-ink); --ac: var(--p-act); }
+/* Lilás acinzentado, escolhido para a Vanessa. Fundo médio: o selo do canto fica claro. */
+[data-cor="lilas-acinzentado"] { --bg: #b7adc9; --ink: #241a33; --ac: #6b3fa0; --xs-marca-fundo: var(--bg); }
 
 :root {
   --muted: color-mix(in srgb, var(--ink) 55%, transparent);
