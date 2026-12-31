@@ -261,6 +261,9 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 
 .mob .play { width: 32px; height: 32px; }
 .mob .player b { font-size: 12px; }
+/* O título vem completo do YouTube: fica numa linha só, com reticências */
+.mob .player .info { flex: 1; min-width: 0; }
+.mob .player b, .mob .player i { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mob .player i { font-size: 10px; }
 
 .mob .bar {
@@ -297,3 +300,13 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
    para sair de baixo do logo. A foto, o player e os textos da direita ficam onde estão. */
 .xs-no-xat .desk > :not(.player):not(.photo):not(.side) { translate: 0 var(--faixa-xat, 0px); }
 .xs-no-xat .desk .top > span:last-child { translate: 0 calc(-1 * var(--faixa-xat, 0px)); }
+
+/* Celular dentro do xat: o topo, o nome e a foto descem para sair de baixo do logo do xat.
+   A foto fica 40 px mais baixa, e o texto de baixo desce só o que sobra, para não encostar no player. */
+.xs-no-xat .mob > .top,
+.xs-no-xat .mob > .mast,
+.xs-no-xat .mob > .photo { translate: 0 var(--faixa-xat-celular, 0px); }
+.xs-no-xat .mob > .photo { height: 360px; }
+/* O logo do xat fica à esquerda: "Edição especial" passa para a direita, abaixo do selo */
+.xs-no-xat .mob > .top { justify-content: flex-end; letter-spacing: .14em; }
+.xs-no-xat .mob > .body { translate: 0 calc(var(--faixa-xat-celular, 40px) - 40px); }

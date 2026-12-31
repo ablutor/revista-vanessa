@@ -4,12 +4,43 @@
 // No computador os textos presos pelo topo descem FAIXA_XAT (em px do desenho).
 // O palco continua do mesmo tamanho: a página não encolhe nem ganha margens nas laterais.
 var FAIXA_XAT = 40;
+// No celular o logo do xat é bem maior e cobre o nome: o conteúdo desce no mínimo
+// FAIXA_XAT_CELULAR, e mais se a página encolher (o logo tem tamanho fixo na tela).
+var FAIXA_XAT_CELULAR = 84;
+// Canto ocupado pelo logo do xat no celular, em px da tela (medido num print)
+var LOGO_XAT_CELULAR = { direita: 254, base: 110 };
 (function () {
   var noXat = true;
   try { noXat = window.self !== window.top; } catch (e) {}
   if (!noXat) return;
-  document.documentElement.classList.add("xs-no-xat");
-  document.documentElement.style.setProperty("--faixa-xat", FAIXA_XAT + "px");
+  var raiz = document.documentElement;
+  raiz.classList.add("xs-no-xat");
+  raiz.style.setProperty("--faixa-xat", FAIXA_XAT + "px");
+  raiz.style.setProperty("--faixa-xat-celular", FAIXA_XAT_CELULAR + "px");
+
+  function ajustarCelular() {
+    var palco = document.querySelector(".mob");
+    if (!palco || !raiz.classList.contains("xs-mobile")) return;
+    var caixa = palco.getBoundingClientRect();
+    var escala = caixa.width / 390;
+    if (!escala) return;
+    // A tinta do nome começa uns 46 px abaixo do topo do palco; ela precisa ficar abaixo do logo
+    var faixa = Math.max(FAIXA_XAT_CELULAR, Math.ceil((LOGO_XAT_CELULAR.base + 4 - caixa.top) / escala) - 46);
+    raiz.style.setProperty("--faixa-xat-celular", faixa + "px");
+    // "Edição especial" fica à direita; se ainda cair por baixo do logo, sai só nesse caso
+    var legenda = palco.querySelector(".top > span:first-child");
+    if (legenda) {
+      legenda.style.visibility = "";
+      var r = legenda.getBoundingClientRect();
+      if (r.left < LOGO_XAT_CELULAR.direita + 6 && r.top < LOGO_XAT_CELULAR.base) legenda.style.visibility = "hidden";
+    }
+  }
+  // Roda depois que o motor encaixa o palco na tela, e de novo a cada mudança de tamanho
+  Xatspace.aoCarregar(function () { requestAnimationFrame(ajustarCelular); });
+  window.addEventListener("load", ajustarCelular);
+  window.addEventListener("resize", function () { requestAnimationFrame(ajustarCelular); });
+  setTimeout(ajustarCelular, 800);
+  setTimeout(ajustarCelular, 2000);
 })();
 Xatspace.aoCarregar(function () {
   // Nomes longos diminuem para não passar da foto. Mede de novo quando a fonte do nome
