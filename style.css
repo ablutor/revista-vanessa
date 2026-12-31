@@ -292,3 +292,6 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 }
 [data-cor="lilas-acinzentado"] .list li > span:last-child,
 [data-cor="lilas-acinzentado"] .list li > a { font-weight: 500; }
+
+/* Dentro do xat: tudo o que é preso pelo topo desce a altura da faixa do xat */
+.xs-no-xat .desk > :not(.player) { translate: 0 var(--faixa-xat, 0px); }

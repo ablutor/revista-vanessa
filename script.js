@@ -1,4 +1,18 @@
 // Modelo 01 · Revista
+
+// Dentro do xat (num iframe), o logo e a barra azul do xat cobrem o topo da página.
+// No computador o palco ganha uma faixa vazia em cima (FAIXA_XAT, em px do desenho)
+// e o conteúdo desce junto; o player, preso embaixo, continua no lugar.
+var FAIXA_XAT = 72;
+(function () {
+  var noXat = true;
+  try { noXat = window.self !== window.top; } catch (e) {}
+  if (!noXat) return;
+  document.documentElement.classList.add("xs-no-xat");
+  document.documentElement.style.setProperty("--faixa-xat", FAIXA_XAT + "px");
+  var desk = document.querySelector(".desk");
+  if (desk) desk.dataset.altura = Number(desk.dataset.altura) + FAIXA_XAT;
+})();
 Xatspace.aoCarregar(function () {
   // Nomes longos diminuem para não passar da foto. Mede de novo quando a fonte do nome
   // termina de carregar: medido com a fonte reserva (mais larga), o nome ficava pequeno.
