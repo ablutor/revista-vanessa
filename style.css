@@ -52,7 +52,7 @@ ul { list-style: none; }
 .desk .top {
   position: absolute;
   left: 76px;
-  right: 76px;
+  right: 120px; /* termina na borda direita da foto */
   top: 24px;
   z-index: 4;
   display: flex;
@@ -141,8 +141,8 @@ ul { list-style: none; }
 
 .desk .side {
   position: absolute;
-  right: 60px;
-  top: 120px;
+  left: 1810px; /* colado na borda direita da foto (1800) */
+  top: 240px;
   z-index: 4;
   writing-mode: vertical-rl;
   color: var(--muted);
@@ -293,6 +293,7 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 [data-cor="lilas-acinzentado"] .list li > span:last-child,
 [data-cor="lilas-acinzentado"] .list li > a { font-weight: 500; }
 
-/* Dentro do xat: os textos presos pelo topo descem a altura da faixa do xat.
-   A foto e o player ficam onde estão. */
-.xs-no-xat .desk > :not(.player):not(.photo) { translate: 0 var(--faixa-xat, 0px); }
+/* Dentro do xat: os textos da esquerda, presos pelo topo, descem a altura da faixa do xat,
+   para sair de baixo do logo. A foto, o player e os textos da direita ficam onde estão. */
+.xs-no-xat .desk > :not(.player):not(.photo):not(.side) { translate: 0 var(--faixa-xat, 0px); }
+.xs-no-xat .desk .top > span:last-child { translate: 0 calc(-1 * var(--faixa-xat, 0px)); }
