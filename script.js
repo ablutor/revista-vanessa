@@ -6,12 +6,14 @@
 var FAIXA_XAT = 40;
 // No celular o logo do xat é bem maior e cobre o nome: o conteúdo desce no mínimo
 // FAIXA_XAT_CELULAR, e mais se a página encolher (o logo tem tamanho fixo na tela).
-var FAIXA_XAT_CELULAR = 84;
-// Canto ocupado pelo logo do xat no celular, em px da tela (medido num print)
-var LOGO_XAT_CELULAR = { direita: 254, base: 110 };
+var FAIXA_XAT_CELULAR = 56;
+// Canto ocupado pelo logo do xat no celular, em px da tela (estimado num print)
+var LOGO_XAT_CELULAR = { direita: 254, base: 96 };
 (function () {
   var noXat = true;
   try { noXat = window.self !== window.top; } catch (e) {}
+  // ?xat no endereço simula o xat fora dele (para conferir no localhost)
+  if (/[?&]xat\b/.test(location.search)) noXat = true;
   if (!noXat) return;
   var raiz = document.documentElement;
   raiz.classList.add("xs-no-xat");
@@ -27,13 +29,23 @@ var LOGO_XAT_CELULAR = { direita: 254, base: 110 };
     // A tinta do nome começa uns 46 px abaixo do topo do palco; ela precisa ficar abaixo do logo
     var faixa = Math.max(FAIXA_XAT_CELULAR, Math.ceil((LOGO_XAT_CELULAR.base + 4 - caixa.top) / escala) - 46);
     raiz.style.setProperty("--faixa-xat-celular", faixa + "px");
-    // "Edição especial" fica à direita; se ainda cair por baixo do logo, sai só nesse caso
+
+    // "Edição especial" fica à direita, e a bolinha da marca desce para a mesma linha, logo depois dela
+    var topo = palco.querySelector(".top");
     var legenda = palco.querySelector(".top > span:first-child");
-    if (legenda) {
-      legenda.style.visibility = "";
-      var r = legenda.getBoundingClientRect();
-      if (r.left < LOGO_XAT_CELULAR.direita + 6 && r.top < LOGO_XAT_CELULAR.base) legenda.style.visibility = "hidden";
+    var selo = document.querySelector(".xs-marca");
+    if (!topo || !legenda) return;
+    topo.style.paddingRight = "";
+    legenda.style.visibility = "";
+    if (selo) {
+      var larguraSelo = 28 + 8; // bolinha fechada (28 px no celular) + respiro
+      var sobra = legenda.getBoundingClientRect().right - (window.innerWidth - 12 - larguraSelo);
+      if (sobra > 0) topo.style.paddingRight = sobra / escala + "px";
     }
+    var r = legenda.getBoundingClientRect();
+    if (selo) raiz.style.setProperty("--xs-marca-topo-mobile", Math.round(r.top + r.height / 2 - 14) + "px");
+    // Se ainda cair por baixo do logo, a legenda sai só nesse caso
+    if (r.left < LOGO_XAT_CELULAR.direita + 6 && r.top < LOGO_XAT_CELULAR.base) legenda.style.visibility = "hidden";
   }
   // Roda depois que o motor encaixa o palco na tela, e de novo a cada mudança de tamanho
   Xatspace.aoCarregar(function () { requestAnimationFrame(ajustarCelular); });
