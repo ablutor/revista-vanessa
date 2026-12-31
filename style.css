@@ -296,10 +296,25 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 [data-cor="lilas-acinzentado"] .list li > span:last-child,
 [data-cor="lilas-acinzentado"] .list li > a { font-weight: 500; }
 
-/* Dentro do xat: os textos da esquerda, presos pelo topo, descem a altura da faixa do xat,
-   para sair de baixo do logo. A foto, o player e os textos da direita ficam onde estão. */
+/* Dentro do xat: os textos presos pelo topo descem a altura da faixa do xat, para sair de baixo
+   do logo. "Edição especial" e "Feita de coragem" ficam na mesma linha, e a foto começa nela. */
 .xs-no-xat .desk > :not(.player):not(.photo):not(.side) { translate: 0 var(--faixa-xat, 0px); }
-.xs-no-xat .desk .top > span:last-child { translate: 0 calc(-1 * var(--faixa-xat, 0px)); }
+/* A foto começa na linha de "Edição especial" (24 px + a faixa) e termina embaixo, como antes.
+   A caixa da foto não se move (mover a caixa deixava um fio de 1 px na beirada de cima):
+   a imagem é que começa mais abaixo, dentro dela, e a máscara esconde a beirada da imagem. */
+.xs-no-xat .desk .photo {
+  --topo-foto: calc(24px + var(--faixa-xat, 0px));
+  box-sizing: border-box;
+  padding-top: var(--topo-foto);
+  background-origin: content-box;
+  background-clip: content-box;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent var(--topo-foto), #000 calc(var(--topo-foto) + 100px), #000 65%, transparent),
+    linear-gradient(90deg, transparent, #000 25%, #000 90%, transparent);
+  mask-image:
+    linear-gradient(180deg, transparent var(--topo-foto), #000 calc(var(--topo-foto) + 100px), #000 65%, transparent),
+    linear-gradient(90deg, transparent, #000 25%, #000 90%, transparent);
+}
 
 /* Celular dentro do xat: o topo, o nome e a foto descem para sair de baixo do logo do xat.
    A foto fica 40 px mais baixa, e o texto de baixo desce só o que sobra, para não encostar no player. */

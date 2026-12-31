@@ -61,6 +61,8 @@ Xatspace.aoCarregar(function () {
     Xatspace.caber(document.querySelector(".desk .mast"), 1000);
     alinharNome();
     encherNomeCelular();
+    encostarLista();
+    alinharSelo();
   }
   ajustarNome();
   if (document.fonts) {
@@ -79,12 +81,24 @@ Xatspace.aoCarregar(function () {
 function alinharSelo() {
   var selo = document.querySelector(".xs-marca");
   var coluna = document.querySelector(".desk .lines");
+  var player = document.querySelector(".desk .player");
   if (!selo) return;
   if (!coluna || document.documentElement.classList.contains("xs-mobile")) {
     selo.style.left = "";
+    selo.style.bottom = "";
     return;
   }
+  // Borda esquerda na coluna de textos; base na mesma linha da base do player (o grid de baixo)
   selo.style.left = coluna.getBoundingClientRect().left + "px";
+  if (player) selo.style.bottom = Math.max(0, window.innerHeight - player.getBoundingClientRect().bottom) + "px";
+}
+
+// No computador, os três traços (Local, Gosta de, Status) ficam logo abaixo do texto
+function encostarLista() {
+  var texto = document.querySelector(".desk .lines");
+  var lista = document.querySelector(".desk .list");
+  if (!texto || !lista) return;
+  lista.style.top = (texto.offsetTop + texto.offsetHeight + 40) + "px";
 }
 
 // A primeira letra do nome tem uma folga própria à esquerda (o serifado do V, por exemplo).
