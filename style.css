@@ -9,7 +9,7 @@
 [data-cor="feminino-2"] { --bg: #15111d; --ink: #efe9f7; --ac: #b9a2e8; }
 [data-cor^="pastel-"]   { --bg: var(--p-bg); --ink: var(--p-ink); --ac: var(--p-act); }
 /* Lilás acinzentado, escolhido para a Vanessa. Fundo médio: o selo do canto fica claro. */
-[data-cor="lilas-acinzentado"] { --bg: #b7adc9; --ink: #241a33; --ac: #6b3fa0; --xs-marca-fundo: var(--bg); }
+[data-cor="lilas-acinzentado"] { --bg: #b7adc9; --ink: #241a33; --ac: #4e2a82; --xs-marca-fundo: var(--bg); }
 
 :root {
   --muted: color-mix(in srgb, var(--ink) 55%, transparent);
@@ -271,3 +271,21 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 .mob .bar span { height: 2px; }
 
 .xs-mobile { --xs-marca-topo-mobile: 8px; }
+
+/* ---------- Lilás acinzentado: leitura ----------
+   O desenho original é de fundo escuro, com textos finos (300) e cinzas a 55%.
+   Num fundo médio isso some: os cinzas sobem para 75% e o texto corrido para 90%
+   (contraste de 4,5:1 ou mais), o corpo sai do 300 para o 400 e as legendas em
+   caixa alta ganham peso 500. */
+[data-cor="lilas-acinzentado"] {
+  --muted: color-mix(in srgb, var(--ink) 75%, transparent);
+  --line: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+[data-cor="lilas-acinzentado"] .cap { font-weight: 500; }
+[data-cor="lilas-acinzentado"] .desk .lines p,
+[data-cor="lilas-acinzentado"] .mob p {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
+}
+[data-cor="lilas-acinzentado"] .list li > span:last-child,
+[data-cor="lilas-acinzentado"] .list li > a { font-weight: 500; }
