@@ -1,5 +1,5 @@
 // Dados da Vanessa (modelo 01 · Revista). As fotos ficam nesta mesma pasta.
-// Provisório: gostos e música ainda são os do perfil de exemplo.
+// Provisório: os gostos ainda são os do perfil de exemplo.
 Xatspace.cliente({
   id: "vanessa",
   genero: "f",
@@ -18,10 +18,12 @@ Xatspace.cliente({
     perfil: "perfil.webp"
   },
 
+  // Playlist "Xat" do canal dela. O nome da música e do canal vêm do YouTube a cada troca;
+  // título e artista aqui são só da primeira faixa, enquanto o player carrega.
   musica: {
-    youtube: "ZEKeZmN_d4A",
-    titulo: "Distance & Pixelated",
-    artista: "Jeremy Passion"
+    playlist: "PLDoVi9dR9wps",
+    titulo: "WILDFLOWER",
+    artista: "Billie Eilish"
   },
 
   cor: ""
