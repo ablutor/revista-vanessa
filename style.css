@@ -142,7 +142,7 @@ ul { list-style: none; }
 .desk .side {
   position: absolute;
   left: 1810px; /* colado na borda direita da foto (1800) */
-  top: 240px;
+  top: 190px;
   z-index: 4;
   writing-mode: vertical-rl;
   color: var(--muted);
