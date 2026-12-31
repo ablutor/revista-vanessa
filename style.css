@@ -81,13 +81,18 @@ ul { list-style: none; }
 
 /* Degradês que fundem a foto com o fundo em todas as bordas,
    porque em telas de outro formato o palco não encosta na borda da tela */
-.desk .photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, var(--bg), transparent 12%, transparent 65%, var(--bg)),
-    linear-gradient(90deg, var(--bg), transparent 25%, transparent 90%, var(--bg));
+/* O esfumado é uma máscara na própria foto, e não uma camada da cor do fundo por cima:
+   com a página reduzida, a camada deixava escapar um fio de 1 px da foto nas bordas.
+   As duas máscaras se multiplicam, o mesmo resultado das duas camadas de antes. */
+.desk .photo {
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent, #000 12%, #000 65%, transparent),
+    linear-gradient(90deg, transparent, #000 25%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent, #000 12%, #000 65%, transparent),
+    linear-gradient(90deg, transparent, #000 25%, #000 90%, transparent);
+  mask-composite: intersect;
 }
 
 
@@ -187,11 +192,9 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
   background-position: center 25%;
 }
 
-.mob .photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--bg) 0, transparent 18%, transparent 60%, var(--bg));
+.mob .photo {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 60%, transparent);
+  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 60%, transparent);
 }
 
 .mob .mast {
