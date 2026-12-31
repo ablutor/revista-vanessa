@@ -293,7 +293,6 @@ html:not(.xs-mobile) .xs-marca { --xs-marca-direita: auto; left: 20px; }
 [data-cor="lilas-acinzentado"] .list li > span:last-child,
 [data-cor="lilas-acinzentado"] .list li > a { font-weight: 500; }
 
-/* Dentro do xat: o que é preso pelo topo desce a altura da faixa do xat. A foto não desce:
-   continua no topo e fica mais alta, para a beirada de cima não aparecer no meio da página. */
+/* Dentro do xat: os textos presos pelo topo descem a altura da faixa do xat.
+   A foto e o player ficam onde estão. */
 .xs-no-xat .desk > :not(.player):not(.photo) { translate: 0 var(--faixa-xat, 0px); }
-.xs-no-xat .desk .photo { height: calc(900px + var(--faixa-xat, 0px)); }
