@@ -59,8 +59,8 @@ Xatspace.aoCarregar(function () {
   // termina de carregar: medido com a fonte reserva (mais larga), o nome ficava pequeno.
   function ajustarNome() {
     Xatspace.caber(document.querySelector(".desk .mast"), 1000);
-    Xatspace.caber(document.querySelector(".mob .mast"), 362);
     alinharNome();
+    encherNomeCelular();
   }
   ajustarNome();
   if (document.fonts) {
@@ -90,7 +90,7 @@ function alinharSelo() {
 // A primeira letra do nome tem uma folga própria à esquerda (o serifado do V, por exemplo).
 // Desloca o nome para a tinta da letra começar na mesma linha dos textos de baixo.
 function alinharNome() {
-  [[".desk .mast", 76], [".mob .mast", 20]].forEach(function (par) {
+  [[".desk .mast", 76]].forEach(function (par) {
     var el = document.querySelector(par[0]);
     if (!el || !el.textContent) return;
     var estilo = getComputedStyle(el);
@@ -134,4 +134,29 @@ function marcarOffline(el) {
     });
   }
   el.classList.add("xs-off");
+}
+
+// No celular o nome ocupa a largura toda da foto (390 px, de ponta a ponta): mede a tinta do
+// nome inteiro e calcula o tamanho da fonte para ela ir exatamente de uma borda à outra.
+function encherNomeCelular() {
+  var el = document.querySelector(".mob .mast");
+  if (!el || !el.textContent.trim()) return;
+  var LARGURA = 390;
+  el.style.fontSize = "";
+  el.style.left = "";
+  var estilo = getComputedStyle(el);
+  var tamanho = parseFloat(estilo.fontSize);
+  function medir(t) {
+    var ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = estilo.fontStyle + " " + estilo.fontWeight + " " + t + "px " + estilo.fontFamily;
+    // O nome tem letter-spacing em em: acompanha o tamanho da fonte
+    if ("letterSpacing" in ctx) ctx.letterSpacing = (parseFloat(estilo.letterSpacing) || 0) * t / tamanho + "px";
+    var m = ctx.measureText(el.textContent.trim());
+    return { esquerda: -m.actualBoundingBoxLeft, largura: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
+  }
+  var novo = tamanho * LARGURA / medir(tamanho).largura;
+  var tinta = medir(novo);
+  el.style.whiteSpace = "nowrap";
+  el.style.fontSize = novo + "px";
+  el.style.left = -tinta.esquerda + "px";
 }
