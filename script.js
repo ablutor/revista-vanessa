@@ -1,10 +1,18 @@
 // Modelo 01 · Revista
 Xatspace.aoCarregar(function () {
-  // Nomes longos diminuem para não passar da foto
-  Xatspace.caber(document.querySelector(".desk .mast"), 1000);
-  Xatspace.caber(document.querySelector(".mob .mast"), 362);
-  alinharNome();
-  if (document.fonts) document.fonts.ready.then(alinharNome);
+  // Nomes longos diminuem para não passar da foto. Mede de novo quando a fonte do nome
+  // termina de carregar: medido com a fonte reserva (mais larga), o nome ficava pequeno.
+  function ajustarNome() {
+    Xatspace.caber(document.querySelector(".desk .mast"), 1000);
+    Xatspace.caber(document.querySelector(".mob .mast"), 362);
+    alinharNome();
+  }
+  ajustarNome();
+  if (document.fonts) {
+    document.fonts.ready.then(ajustarNome);
+    document.fonts.addEventListener("loadingdone", ajustarNome);
+  }
+  window.addEventListener("load", ajustarNome);
 
   // O selo do canto é fixo na janela, fora do palco: acompanha a linha dos textos
   // conforme o palco muda de escala
