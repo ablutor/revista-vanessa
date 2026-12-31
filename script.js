@@ -3,7 +3,7 @@
 // Dentro do xat (num iframe), o logo e a barra azul do xat cobrem o topo da página.
 // No computador o palco ganha uma faixa vazia em cima (FAIXA_XAT, em px do desenho)
 // e o conteúdo desce junto; o player, preso embaixo, continua no lugar.
-var FAIXA_XAT = 72;
+var FAIXA_XAT = 40;
 (function () {
   var noXat = true;
   try { noXat = window.self !== window.top; } catch (e) {}
