@@ -8,6 +8,8 @@ Xatspace.cliente({
   sobrenome: "",
   destaque: "Dona de mim.",
   frase: "Não peço licença para ser quem eu sou. Intensa, inteira e minha.",
+  // Frase curta no canto de cima, à direita (no computador)
+  chamada: "Feita de coragem",
 
   local: "Paraná",
   gostos: ["Praia", "Leitura", "Música"],
