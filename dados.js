@@ -13,6 +13,7 @@ Xatspace.cliente({
 
   local: "Paraná",
   gostos: ["Praia", "Leitura", "Música"],
+  status: "Indisponível para opiniões",
   instagram: "",
   // ID numérico no xat, quando houver: xat: 123. Sem ele, o status não aparece.
 
